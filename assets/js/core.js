@@ -336,6 +336,7 @@
       <rect x="-10" y="0" width="220" height="240" fill="${sclera}"/>
       <rect x="-10" y="0" width="220" height="240" fill="url(#ht-${id})" opacity="${ghoul ? .18 : .3}"/>
       ${ghoul ? `<g stroke="${irisA}" stroke-width="1.3" fill="none" opacity=".8" stroke-linecap="round">${veinPaths}</g>` : ''}
+      <g class="eye-track">
       ${half
         ? `<circle cx="100" cy="${cy}" r="${irisR}" fill="#1a1614"/>
            <g clip-path="url(#hf-${id})"><circle cx="100" cy="${cy}" r="${irisR}" fill="url(#ir-${id})"/></g>`
@@ -347,6 +348,7 @@
       <ellipse cx="${(100 - irisR * .36).toFixed(1)}" cy="${(cy - irisR * .38).toFixed(1)}"
                rx="${(irisR * .13).toFixed(1)}" ry="${(irisR * .08).toFixed(1)}"
                fill="#fff" opacity=".7" transform="rotate(-30 100 ${cy})"/>
+      </g>
       ${p.eye === 'patch'
         ? `<g fill="#141110"><rect x="-10" y="${cy - 46}" width="220" height="30" transform="rotate(-9 100 ${cy})"/></g>
            <path d="M-10 ${cy - 20} L210 ${cy - 44}" stroke="#241f1c" stroke-width="3"/>` : ''}

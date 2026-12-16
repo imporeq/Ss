@@ -38,6 +38,8 @@
   if (window.TERMS) TERMS.forEach(t =>
     add('ТЕРМИН', t.t, t.d.slice(0, 72) + (t.d.length > 72 ? '…' : ''), 'terms.html', `${t.jp} ${t.d}`));
 
+  window.KKINDEX = idx;          /* терминал CCG ищет по тому же индексу */
+
   /* ---------------- разметка ---------------- */
   const box = document.createElement('div');
   box.className = 'seek';

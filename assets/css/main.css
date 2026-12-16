@@ -791,3 +791,112 @@ main section[id], main article[id], main .mscene[id], main .ktype[id], main .fca
   scroll-margin-top:110px;
 }
 .filters ~ * [id], .cmp{ scroll-margin-top:150px; }
+
+/* ============================================================
+   БЕЗУМНАЯ ЧАСТЬ: голод, вымарывание, ликвидация, терминал
+   ============================================================ */
+
+/* ---------- режим голода ---------- */
+body{ --hunger:0; }
+body.hungry main{
+  filter:grayscale(calc(var(--hunger) * .72)) contrast(calc(1 + var(--hunger) * .22));
+  transition:filter 1.2s linear;
+}
+body.hungry::before{
+  content:""; position:fixed; inset:0; z-index:9993; pointer-events:none;
+  background:
+    radial-gradient(130% 90% at 50% 50%, transparent calc(42% - var(--hunger) * 22%),
+      rgba(92,6,12,calc(var(--hunger) * .62)) 100%);
+  animation:heartbeat 1.35s ease-in-out infinite;
+}
+@keyframes heartbeat{
+  0%,100%{ opacity:.78 } 14%{ opacity:1 } 28%{ opacity:.8 } 42%{ opacity:.97 }
+}
+.hunger-note{
+  position:fixed; left:50%; bottom:92px; transform:translateX(-50%); z-index:9992;
+  text-align:center; pointer-events:none; animation:fadeUp .8s ease both;
+}
+.hunger-note .jp{
+  display:block; font-family:var(--serif); font-size:clamp(28px,6vw,58px);
+  color:var(--blood-hot); opacity:calc(.35 + var(--hunger) * .55);
+  text-shadow:0 0 calc(var(--hunger) * 30px) rgba(255,31,46,.8);
+}
+.hunger-note b{
+  display:block; margin-top:10px; font-family:var(--mono); font-weight:400;
+  font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--paper);
+}
+.hunger-note i{
+  display:block; margin-top:6px; font-style:normal; font-family:var(--mono);
+  font-size:9px; letter-spacing:.22em; color:color-mix(in srgb,var(--fg) 40%, transparent);
+}
+body.snap{ animation:snapshake .9s cubic-bezier(.36,.07,.19,.97); }
+body.snap::after{ background:none; }
+@keyframes snapshake{
+  0%,100%{ transform:none } 10%{ transform:translate(-9px,5px) }
+  25%{ transform:translate(11px,-7px) } 45%{ transform:translate(-7px,-4px) }
+  65%{ transform:translate(6px,8px) } 85%{ transform:translate(-3px,2px) }
+}
+
+/* ---------- вымаранное из терминала ---------- */
+.redact-live{
+  background:var(--fg); color:transparent; border-radius:1px;
+  animation:redactin .3s ease both; cursor:help;
+}
+@keyframes redactin{ from{ letter-spacing:.4em; opacity:.2 } to{ letter-spacing:normal; opacity:1 } }
+
+/* ---------- ликвидированное ---------- */
+.liquidated{
+  animation:liquidate .7s cubic-bezier(.4,0,.2,1) both; pointer-events:none;
+}
+@keyframes liquidate{
+  0%{ filter:none }
+  35%{ filter:invert(1) hue-rotate(90deg); transform:translateX(5px) skewX(-4deg) }
+  100%{ opacity:0; transform:scale(.9) translateY(14px); filter:blur(6px) }
+}
+
+/* ---------- терминал ---------- */
+.term{
+  position:fixed; inset:0; z-index:2200; display:grid; place-items:end center;
+  padding:0 0 0; background:color-mix(in srgb,#000 55%, transparent);
+  opacity:0; visibility:hidden; transition:.24s;
+}
+.term.on{ opacity:1; visibility:visible; }
+.term-card{
+  width:min(100vw,900px); height:min(62svh,520px); display:flex; flex-direction:column;
+  background:#07100b; border:1px solid #1d4a2f; border-bottom:none;
+  box-shadow:0 -20px 60px rgba(0,0,0,.65), 0 0 90px rgba(20,120,60,.12) inset;
+  transform:translateY(16px); transition:.3s cubic-bezier(.2,.8,.2,1);
+  font-family:var(--mono);
+}
+.term.on .term-card{ transform:none; }
+.term-bar{
+  display:flex; align-items:center; gap:10px; padding:9px 14px;
+  border-bottom:1px solid #163a24; font-size:9.5px; letter-spacing:.24em; color:#4fbf7a;
+}
+.term-dot{ width:8px; height:8px; border-radius:50%; background:#4fbf7a; animation:blink 1.6s steps(1) infinite; }
+.term-x{ margin-left:auto; background:none; border:none; color:#4fbf7a; cursor:pointer; font:inherit; padding:2px 6px; }
+.term-x:hover{ color:var(--blood-hot); }
+.term-out{
+  flex:1; overflow:auto; padding:14px 16px; font-size:12.5px; line-height:1.75; color:#8ee5ad;
+  background:repeating-linear-gradient(0deg, transparent 0 3px, rgba(79,191,122,.035) 3px 4px);
+}
+.term-out p{ margin:0 0 2px; word-break:break-word; }
+.term-out .dim{ color:#3d7a53; }
+.term-out .ok{ color:#9df5bd; }
+.term-out .err{ color:#ff6a6a; }
+.term-out .count{ font-size:22px; color:#ff6a6a; letter-spacing:.1em; }
+.term-out a{ color:#d8ffe6; border-bottom:1px dotted #2f7a4c; }
+.term-out a:hover{ color:#fff; border-color:#9df5bd; }
+.term-out b{ color:#d8ffe6; font-weight:500; }
+.term-in{ display:flex; align-items:center; gap:10px; padding:11px 16px; border-top:1px solid #163a24; }
+.term-ps{ color:#3d7a53; font-size:12.5px; flex:none; }
+.term-in input{
+  flex:1; background:none; border:none; outline:none; color:#9df5bd;
+  font-family:var(--mono); font-size:12.5px; caret-color:#4fbf7a;
+}
+@media (max-width:640px){ .term-card{ height:72svh; } .term-out{ font-size:11.5px; } }
+
+/* ---------- кагуне из курсора ---------- */
+.kag-layer{ position:fixed; inset:0; z-index:9991; pointer-events:none; width:100%; height:100%; }
+body.kagune-out{ cursor:crosshair; user-select:none; }
+body.kagune-out .cursor-ring{ width:70px; height:70px; margin:-35px 0 0 -35px; border-color:var(--blood-hot); }
